@@ -65,3 +65,7 @@ $route['kategori/hapus/(:num)'] = 'kategori/hapus/$1';
 
 $route['stok'] = 'stok/index';
 $route['stok/tambah'] = 'stok/masuk';
+
+$route['laporan/penjualan'] = 'laporan/penjualan';
+$route['laporan/laba'] = 'laporan/laba';
+$route['laporan/produk-terlaris'] = 'laporan/laporan_produk_terlaris';

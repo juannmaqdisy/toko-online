@@ -99,7 +99,7 @@
 
     <!-- Nav Item - Laporan Penjualan -->
     <li class="nav-item">
-        <a class="nav-link" href="<?= base_url('report/sales') ?>">
+        <a class="nav-link" href="<?= base_url('penjualan') ?>">
             <i class="fas fa-fw fa-chart-line"></i>
             <span>Penjualan</span>
         </a>
@@ -107,7 +107,7 @@
 
     <!-- Nav Item - Laporan Laba -->
     <li class="nav-item">
-        <a class="nav-link" href="<?= base_url('report/profit') ?>">
+        <a class="nav-link" href="<?= base_url('laba') ?>">
             <i class="fas fa-fw fa-dollar-sign"></i>
             <span>Laba Rugi</span>
         </a>
