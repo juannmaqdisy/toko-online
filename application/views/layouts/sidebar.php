@@ -74,7 +74,7 @@
 
     <!-- Nav Item - POS -->
     <li class="nav-item">
-        <a class="nav-link" href="<?= base_url('transaction/pos') ?>">
+        <a class="nav-link" href="<?= base_url('transaksi/pos') ?>">
             <i class="fas fa-fw fa-cash-register"></i>
             <span>Kasir / POS</span>
         </a>
@@ -82,7 +82,7 @@
 
     <!-- Nav Item - Riwayat Transaksi -->
     <li class="nav-item">
-        <a class="nav-link" href="<?= base_url('transaction/history') ?>">
+        <a class="nav-link" href="<?= base_url('transaksi/riwayat') ?>">
             <i class="fas fa-fw fa-history"></i>
             <span>Riwayat</span>
         </a>
