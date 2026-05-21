@@ -74,7 +74,7 @@
 
     <!-- Nav Item - POS -->
     <li class="nav-item">
-        <a class="nav-link" href="<?= base_url('transaksi/pos') ?>">
+        <a class="nav-link" href="<?= base_url('transaction/pos') ?>">
             <i class="fas fa-fw fa-cash-register"></i>
             <span>Kasir / POS</span>
         </a>
@@ -82,7 +82,7 @@
 
     <!-- Nav Item - Riwayat Transaksi -->
     <li class="nav-item">
-        <a class="nav-link" href="<?= base_url('transaksi/riwayat') ?>">
+        <a class="nav-link" href="<?= base_url('transaction/history') ?>">
             <i class="fas fa-fw fa-history"></i>
             <span>Riwayat</span>
         </a>
@@ -99,7 +99,7 @@
 
     <!-- Nav Item - Laporan Penjualan -->
     <li class="nav-item">
-        <a class="nav-link" href="<?= base_url('penjualan') ?>">
+        <a class="nav-link" href="<?= base_url('laporan/penjualan') ?>">
             <i class="fas fa-fw fa-chart-line"></i>
             <span>Penjualan</span>
         </a>
@@ -107,7 +107,7 @@
 
     <!-- Nav Item - Laporan Laba -->
     <li class="nav-item">
-        <a class="nav-link" href="<?= base_url('laba') ?>">
+        <a class="nav-link" href="<?= base_url('laporan/laba') ?>">
             <i class="fas fa-fw fa-dollar-sign"></i>
             <span>Laba Rugi</span>
         </a>

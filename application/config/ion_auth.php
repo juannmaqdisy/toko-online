@@ -38,7 +38,13 @@ $config['tables']['users']           = 'users';
 $config['tables']['groups']          = 'groups';
 $config['tables']['users_groups']     = 'users_groups';
 $config['tables']['login_attempts']   = 'login_attempts';
-
+/*
+|--------------------------------------------------------------------------
+| Join Config
+|--------------------------------------------------------------------------
+*/
+$config['join']['users']  = 'user_id';
+$config['join']['groups'] = 'group_id';
 /*
 |--------------------------------------------------------------------------
 | Columns Config

@@ -56,8 +56,8 @@ class Laporan extends Admin_Controller {
         $this->data['tanggal_selesai'] = $tanggal_selesai;
         $this->data['kasir_id'] = $kasir_id;
 
-        $this->data['view_konten'] = 'laporan/penjualan';
-        $this->load->view('layouts/utama', $this->data);
+        $this->data['konten_view'] = 'laporan/penjualan';
+        $this->load->view('layouts/main', $this->data);
     }
 
     /**
