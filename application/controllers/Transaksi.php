@@ -34,6 +34,7 @@ class Transaksi extends CI_Controller {
         }
 
         $this->load->view('transaksi/pos', $data);
+        
     }
 
     /**
@@ -141,6 +142,12 @@ class Transaksi extends CI_Controller {
         $user_id = $this->session->userdata('user_id');
         $transaksi_id = $this->Transaksi_model->simpan_transaksi($keranjang, $total, $bayar, $kembalian, $user_id);
 
+        $transaksi = $this->db
+        ->get_where('transactions', ['id' => $transaksi_id])
+        ->row();
+
+        $this->session->set_flashdata('invoice', $transaksi->transaction_no);
+
         if ($transaksi_id) {
             $this->session->unset_userdata('keranjang');
             $this->session->set_flashdata('success', 'Transaksi Berhasil!');
@@ -158,6 +165,7 @@ class Transaksi extends CI_Controller {
     {
         $data['transaksi'] = $this->Transaksi_model->ambil_semua();
         $this->load->view('transaksi/riwayat', $data);
+        
     }
 
     /**

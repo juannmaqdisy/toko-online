@@ -54,14 +54,6 @@
             <span>Stok</span>
         </a>
     </li>
-
-    <!-- Nav Item - User -->
-    <li class="nav-item">
-        <a class="nav-link" href="<?= base_url('user') ?>">
-            <i class="fas fa-fw fa-users"></i>
-            <span>User</span>
-        </a>
-    </li>
     
 
     <!-- Divider -->

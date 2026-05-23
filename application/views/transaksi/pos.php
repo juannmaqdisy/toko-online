@@ -246,14 +246,15 @@
     }
 
     // Auto-Submit saat produk dipilih langsung memicu keranjang
-    const selectProduk = document.querySelector('select[name="produk_id"]');
-    if (selectProduk) {
-        selectProduk.addEventListener('change', function() {
-            if (this.value !== "") {
-                document.getElementById('form-pos').submit();
-            }
-        });
-    }
+    // const selectProduk = document.querySelector('select[name="produk_id"]');
+    // if (selectProduk) {
+    //    selectProduk.addEventListener('change', function() {
+    //        if (this.value !== "") {
+    //            document.getElementById('form-pos').submit();
+    //        }
+    //    });
+    //}
+    
 </script>
 </body>
 </html>
