@@ -8,7 +8,7 @@
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Laporan extends Admin_Controller {
+class Laporan extends CI_Controller {
 
     public function __construct()
     {
@@ -56,7 +56,7 @@ class Laporan extends Admin_Controller {
         $this->data['tanggal_selesai'] = $tanggal_selesai;
         $this->data['kasir_id'] = $kasir_id;
 
-        $this->data['konten_view'] = 'laporan/penjualan';
+        $this->data['content_view'] = 'laporan/penjualan';
         $this->load->view('layouts/main', $this->data);
     }
 
@@ -107,8 +107,8 @@ class Laporan extends Admin_Controller {
         $this->data['tanggal_mulai'] = $tanggal_mulai;
         $this->data['tanggal_selesai'] = $tanggal_selesai;
 
-        $this->data['view_konten'] = 'laporan/laba';
-        $this->load->view('layouts/utama', $this->data);
+        $this->data['content_view'] = 'laporan/laba';
+        $this->load->view('layouts/main', $this->data);
     }
 
     /**
