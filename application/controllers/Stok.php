@@ -123,8 +123,17 @@ class Stok extends CI_Controller {
             redirect('stok', 'refresh');
         }
 
-        $this->data['content_view'] = 'stok/masuk';
-        $this->load->view('layouts/main', $this->data);
+        
+        {
+            $product_id = $this->input->get('product_id');
+
+            $data['produk'] = $this->db->get('products')->result();
+
+            $data['produk_terpilih'] = $product_id;
+
+            $data['content_view'] = 'stok/masuk';
+            $this->load->view('layouts/main', $data);
+        }
     }
 
     /**

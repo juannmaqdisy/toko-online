@@ -31,17 +31,34 @@
             <div class="col-md-6">
                 <div class="form-group">
                     <?= form_label('Pilih Produk', 'product_id', ['class' => 'font-weight-bold']) ?>
-                    <select name="product_id" id="product_id" class="form-control select2" required>
+                    <select name="product_id"
+                            id="product_id"
+                            class="form-control select2"
+                            <?= ($produk_terpilih) ? 'readonly' : '' ?>
+                            required>
+
                         <option value="">-- Pilih Produk --</option>
+
                         <?php foreach ($produk as $p): ?>
                             <option value="<?= $p->id ?>"
                                     data-stok="<?= $p->stock ?>"
                                     data-satuan="<?= $p->unit ?>"
-                                    data-harga="0">
-                                <?= htmlspecialchars($p->name) ?> (Stok: <?= $p->stock ?> <?= $p->unit ?>)
+                                    data-harga="0"
+
+                                    <?= ($produk_terpilih == $p->id) ? 'selected' : '' ?>>
+
+                                <?= htmlspecialchars($p->name) ?>
+                                (Stok: <?= $p->stock ?> <?= $p->unit ?>)
+
                             </option>
                         <?php endforeach; ?>
+
                     </select>
+
+
+                    <?php if(isset($produk_terpilih)): ?>
+                        <?= ($produk_terpilih == $p->id) ? 'selected' : '' ?>
+                    <?php endif; ?>
                     <small class="form-text text-muted">Stok saat ini: <strong id="infoStok">-</strong></small>
                 </div>
             </div>
@@ -112,6 +129,7 @@
 <!-- Script -->
 <script>
 $(document).ready(function() {
+    $('#product_id').trigger('change');
     // Update info saat produk dipilih
     $('#product_id').on('change', function() {
         var selected = $(this).find('option:selected');
