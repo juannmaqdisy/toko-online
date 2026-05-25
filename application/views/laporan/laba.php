@@ -16,7 +16,7 @@
             <button type="submit" class="btn btn-primary">
                 <i class="fas fa-filter"></i> Tampilkan
             </button>
-            <a href="<?= base_url('laporan/laporan_laba') ?>" class="btn btn-secondary">Reset</a>
+            <a href="<?= base_url('laporan/laporan_laba') ?>" class="btn btn-secondary ml-2">Reset</a>
         </form>
 
         <!-- Ringkasan Laba Rugi -->

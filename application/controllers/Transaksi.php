@@ -3,10 +3,15 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Transaksi extends CI_Controller {
 
+    // Menampung data yang akan dilempar ke layout utama
+    private $data = array();
+
     public function __construct()
     {
         parent::__construct();
+        // Load model yang dibutuhkan
         $this->load->model('Transaksi_model');
+        $this->load->model('Produk_model'); // Ditambahkan untuk mengambil produk aktif
         $this->load->library('session');
         $this->load->helper('url');
 
@@ -21,20 +26,24 @@ class Transaksi extends CI_Controller {
      */
     public function pos()
     {
-        // Mengambil semua produk untuk dropdown POS
-        $data['produk'] = $this->db->get('products')->result();
+        // Menyusun data halaman agar sinkron dengan layouts/main
+        $this->data['judul_halaman'] = 'Point of Sale (POS)';
+        
+        // Mengambil semua produk aktif dari Produk_model
+        $this->data['produk'] = $this->Produk_model->ambil_aktif();
         
         // Mengambil data keranjang dari session
-        $data['keranjang'] = $this->session->userdata('keranjang') ?: array();
+        $this->data['keranjang'] = $this->session->userdata('keranjang') ?: array();
         
         // Hitung total belanja
-        $data['total'] = 0;
-        foreach ($data['keranjang'] as $item) {
-            $data['total'] += $item['subtotal'];
+        $this->data['total'] = 0;
+        foreach ($this->data['keranjang'] as $item) {
+            $this->data['total'] += $item['subtotal'];
         }
 
-        $this->load->view('transaksi/pos', $data);
-        
+        // PERBAIKAN: Masukkan ke sistem master layout agar sidebar & navbar muncul
+        $this->data['content_view'] = 'transaksi/pos';
+        $this->load->view('layouts/main', $this->data);
     }
 
     /**
@@ -76,7 +85,6 @@ class Transaksi extends CI_Controller {
                     $keranjang[$produk_id]['jumlah'] = $total_baru;
                     $keranjang[$produk_id]['subtotal'] = $total_baru * $keranjang[$produk_id]['harga'];
                 } else {
-                    // Menggunakan sell_price dan buy_price sesuai struktur tabel database Anda
                     $keranjang[$produk_id] = array(
                         'produk_id'  => $produk->id,
                         'nama'       => $produk->name,
@@ -163,9 +171,12 @@ class Transaksi extends CI_Controller {
      */
     public function riwayat()
     {
-        $data['transaksi'] = $this->Transaksi_model->ambil_semua();
-        $this->load->view('transaksi/riwayat', $data);
+        $this->data['judul_halaman'] = 'Riwayat Transaksi Penjualan';
+        $this->data['transaksi'] = $this->Transaksi_model->ambil_semua();
         
+        // PERBAIKAN: Dimuat ke dalam master layout
+        $this->data['content_view'] = 'transaksi/riwayat';
+        $this->load->view('layouts/main', $this->data);
     }
 
     /**
@@ -177,6 +188,7 @@ class Transaksi extends CI_Controller {
         if (!$data['transaksi']) {
             show_404();
         }
+        // Struk kasir biasanya dicetak polos tanpa sidebar (langsung ke thermal/kertas struk)
         $this->load->view('transaksi/struk', $data);
     }
 }

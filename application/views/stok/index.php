@@ -20,12 +20,8 @@
         <a href="<?= base_url('stok/keluar') ?>" class="btn btn-danger btn-sm shadow-sm ml-1">
             <i class="fas fa-minus-circle fa-sm"></i> Stok Keluar
         </a>
-        <a href="<?= base_url('stok/riwayat') ?>" class="btn btn-primary btn-sm shadow-sm ml-1">
-            <i class="fas fa-file-alt fa-sm"></i> Riwayat
-        </a>
     </div>
 </div>
-
 <!-- Flash message sudah ditangani oleh layouts/main.php -->
 <!-- (success, error, warning) tidak perlu diulang di sini -->
 
