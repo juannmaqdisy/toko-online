@@ -8,9 +8,9 @@
     <meta name="author" content="SMK Assalafiyyah Sleman">
 
     <?php if(isset($page_title)): ?>
-    <title><?= $page_title ?> - Toko Online</title>
+    <title><?= $page_title ?> - Toko Ku</title>
     <?php else: ?>
-    <title>Toko Online - SMK Assalafiyyah</title>
+    <title>Toko Ku - SMK Assalafiyyah</title>
     <?php endif; ?>
 
     <!-- Custom Fonts -->

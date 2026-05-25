@@ -144,7 +144,7 @@
                         <img class="img-fluid px-3 px-sm-4 mt-3 mb-4 rounded shadow-sm" style="width: 13rem;" src="<?= base_url('assets/img/kaos.jpg') ?>" alt="Koleksi Baju">
                         <img class="img-fluid px-3 px-sm-4 mt-3 mb-4 rounded shadow-sm" style="width: 13rem;" src="<?= base_url('assets/img/adidas.jpg') ?>" alt="Koleksi Sepatu">
                     </div>
-                    <p>Selamat datang di [Nama Toko], surganya outfit unik yang nggak akan lo temuin di pasaran! Kami mengkurasi pakaian-pakaian dengan sentuhan retro dan vintage buat lo yang berani tampil beda dan punya statement sendiri. Nggak cuma bikin lo tampil kece, setiap pieces di sini punya ceritanya masing-masing. Grab it fast, karena koleksi kita limited banget!</p>
+                    <p>Selamat datang di TOKO KU, surganya outfit unik yang nggak akan lo temuin di pasaran! Kami mengkurasi pakaian-pakaian dengan sentuhan retro dan vintage buat lo yang berani tampil beda dan punya statement sendiri. Nggak cuma bikin lo tampil kece, setiap pieces di sini punya ceritanya masing-masing. Grab it fast, karena koleksi kita limited banget!</p>
                     <a href="<?= base_url('transaksi/riwayat') ?>">Lihat riwayat transaksi terakhir &rarr;</a>
                 </div>
             </div>

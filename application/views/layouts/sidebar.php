@@ -8,7 +8,7 @@
         <div class="sidebar-brand-icon rotate-n-15">
             <i class="fas fa-shopping-bag"></i>
         </div>
-        <div class="sidebar-brand-text mx-3">Toko Online</div>
+        <div class="sidebar-brand-text mx-3">Toko Ku</div>
     </a>
 
     <!-- Divider -->

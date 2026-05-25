@@ -14,11 +14,9 @@
             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">
-                    <?= isset($current_user) ? $current_user->first_name . ' ' . $current_user->last_name : 'User' ?>
+                    <?= isset($current_user) ? $current_user->first_name . ' ' . $current_user->last_name : '' ?>
                 </span>
-                <img class="img-profile rounded-circle"
-                     src="<?= base_url('assets/img/user-icon.png') ?>"
-                     style="width: 32px; height: 32px;">
+                
             </a>
 
             <!-- Dropdown - User Information -->
