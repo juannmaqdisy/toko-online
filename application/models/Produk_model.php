@@ -186,8 +186,9 @@ class Produk_model extends CI_Model {
 
     public function hitung_semua()
     {
-        // Query: SELECT COUNT(*) FROM categories
-        return $this->db->count_all($this->tabel);
+        return $this->db
+            ->where('is_active', 1)
+            ->count_all_results($this->tabel);
     }
 
     /**

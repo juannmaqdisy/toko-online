@@ -200,7 +200,7 @@
                     <!-- Tombol Aksi -->
                     <div class="form-group">
                         <?= form_submit('submit', 'Simpan Produk', 'class="btn btn-primary btn-block"') ?>
-                        <a href="<?= base_url('produk/tambah') ?>" class="btn btn-outline-secondary btn-block">
+                        <a href="<?= base_url('produk') ?>" class="btn btn-outline-secondary btn-block">
                             <i class="fas fa-times"></i> Batal
                         </a>
                     </div>

@@ -286,21 +286,24 @@ class Produk extends CI_Controller {
             return null;
         }
 
-        $config['upload_path'] = FCPATH . 'uploads/products/';
-        $config['allowed_types'] = 'jpg|jpeg|png|gif|webp';
-        $config['max_size'] = 2048;
-        $config['encrypt_name'] = TRUE;
+        $path = FCPATH . 'uploads/products/';
+
+        // otomatis buat folder jika belum ada
+        if (!is_dir($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        $config['upload_path']   = $path;
+        $config['allowed_types'] = '*';
+        $config['max_size']      = 2048;
+        $config['encrypt_name']  = TRUE;
 
         $this->upload->initialize($config);
 
         if (!$this->upload->do_upload('image'))
         {
-            $this->session->set_flashdata(
-                'error',
-                'Upload gambar gagal: ' . $this->upload->display_errors('', '')
-            );
-
-            return FALSE;
+            echo $this->upload->display_errors();
+            die;
         }
 
         return $this->upload->data('file_name');
