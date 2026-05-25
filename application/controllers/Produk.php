@@ -226,16 +226,36 @@ class Produk extends CI_Controller {
 
     /**
      * ============================================================
-     * FUNCTION: produk_hapus($id)
+     * FUNCTION: hapus($id) - VERSI DIRECT SOFT DELETE
      * ============================================================
-     * Hapus produk
+     * Memaksa update status is_active langsung ke database
+     * bypass model untuk memastikan eksekusi berhasil.
      * URL: /produk/hapus/{id}
      */
-    public function hapus($id)
+   public function hapus($id = NULL)
     {
-        if ($this->Produk_model->hapus($id))
+        if ($id === NULL) {
+            $this->session->set_flashdata('error', 'ID Produk tidak ditemukan.');
+            redirect('produk', 'refresh');
+        }
+
+        // 1. Ambil data produk untuk memvalidasi keberadaan & mengambil namanya
+        $produk = $this->Produk_model->ambil_berdasarkan_id($id);
+
+        if (!$produk) {
+            $this->session->set_flashdata('error', 'Produk tidak ditemukan!');
+            redirect('produk', 'refresh');
+        }
+
+        // 2. Siapkan payload data untuk mengubah status ke 0 (Nonaktif)
+        $data_update = array(
+            'is_active' => 0
+        );
+
+        // 3. Eksekusi menggunakan fungsi update bawaan model produk Anda
+        if ($this->Produk_model->update($id, $data_update))
         {
-            $this->session->set_flashdata('success', 'Berhasil Dihapus.'); 
+            $this->session->set_flashdata('success', 'Produk <b>' . htmlspecialchars($produk->name) . '</b> berhasil dihapus dari daftar aktif.'); 
         }
         else
         {

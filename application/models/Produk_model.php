@@ -30,6 +30,18 @@ class Produk_model extends CI_Model {
      * LEFT JOIN categories ON categories.id = products.category_id
      * ORDER BY products.id DESC
      */
+   /**
+     * ============================================================
+     * FUNGSI: ambil_semua() - BERHASIL DI-FILTER
+     * ============================================================
+     * Mengambil semua data produk dengan join kategori yang aktif
+     *
+     * SELECT products.*, categories.name as category_name
+     * FROM products
+     * LEFT JOIN categories ON categories.id = products.category_id
+     * WHERE products.is_active = 1
+     * ORDER BY products.id DESC
+     */
     public function ambil_semua()
     {
         // Select semua kolom dari produk dan nama kategori
@@ -37,8 +49,10 @@ class Produk_model extends CI_Model {
         $this->db->from($this->tabel);
 
         // Join dengan tabel kategori
-        // LEFT JOIN agar produk tetap muncul meskipun kategori dihapus
         $this->db->join('categories', 'categories.id = products.category_id', 'left');
+
+        // PERBAIKAN: Hanya ambil produk yang aktif agar soft delete berfungsi
+        $this->db->where('products.is_active', 1);
 
         // Urutkan dari yang terbaru
         $this->db->order_by('products.id', 'DESC');
