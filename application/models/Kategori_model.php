@@ -38,7 +38,8 @@ class Kategori_model extends CI_Model {
 
         $this->db->join(
             'products',
-            'products.category_id = categories.id',
+            'products.category_id = categories.id 
+            AND products.is_active = 1',
             'left'
         );
 
@@ -139,6 +140,8 @@ class Kategori_model extends CI_Model {
     {
         // Cek apakah kategori digunakan oleh produk
         $this->db->where('category_id', $id);
+        $this->db->where('is_active', 1);
+
         $jumlah_produk = $this->db->count_all_results('products');
 
         // Jika ada produk yang menggunakan kategori ini
